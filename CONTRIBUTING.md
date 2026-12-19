@@ -34,7 +34,7 @@ Templates in this repo should be genuinely useful, not just minimal examples:
 
 Each template should demonstrate at least 3-4 connic platform features. Check the feature coverage matrix in the main README.md and try to fill gaps. Available features to showcase:
 
-- Agent types: LLM, sequential, tool
+- Agent types: LLM, workflow, tool
 - Connectors: HTTP, Cron, Kafka, WebSocket, MCP, SQS, S3, PostgreSQL, Email, Stripe
 - Built-in tools: `trigger_agent`, `retrieval_query`, `retrieval_store`, `retrieval_delete`, `web_search`
 - Conditional tools, concurrency control, MCP server integration

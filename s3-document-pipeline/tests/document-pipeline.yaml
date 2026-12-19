@@ -1,6 +1,6 @@
 version: "1.0"
 
-# End-to-end through the sequential pipeline: intake extracts the document, then
+# End-to-end through the workflow: intake extracts the document, then
 # the classifier routes it. No custom tools, so no mocks. The invoice text is
 # supplied inline via content.text the way the middleware reads it.
 defaults:

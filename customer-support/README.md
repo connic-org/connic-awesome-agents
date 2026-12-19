@@ -14,13 +14,13 @@ connic init . --templates=customer-support            # existing project
 
 1. **support-triager** (LLM) classifies the ticket and extracts routing metadata. Middleware blocks spam senders using `StopProcessing` before the LLM is ever called.
 2. **support-responder** (LLM) queries Retrieval for existing answers, drafts a response matching the customer's tone, and stores new solutions it discovers.
-3. **support-pipeline** (Sequential) chains triage then response.
+3. **support-pipeline** (workflow) passes the triage result to the responder.
 
 ## connic Features Used
 
 | Feature | Where |
 |---------|-------|
-| Sequential agent | `support-pipeline.yaml` |
+| Workflow agent | `support-pipeline.yaml` |
 | Managed semantic retrieval | `support-responder.yaml` uses `retrieval_query` and `retrieval_store` |
 | `StopProcessing` middleware | `middleware/support-triager.py` blocks spam without running the LLM |
 | Context injection in tools | `support_tools.py` receives `context` with `run_id`, `connector_id` |
@@ -67,7 +67,7 @@ customer-support/
   agents/
     support-triager.yaml      # Priority + category + sentiment classification
     support-responder.yaml    # RAG-powered response drafting
-    support-pipeline.yaml     # Sequential: triage then respond
+    support-pipeline.yaml     # Workflow to triage and respond
   tools/
     support_tools.py          # Escalation formatting with context injection
   middleware/

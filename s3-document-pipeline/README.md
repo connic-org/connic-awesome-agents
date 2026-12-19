@@ -12,7 +12,7 @@ connic init . --templates=s3-document-pipeline            # existing project
 
 ## How It Works
 
-1. A file lands in your S3 bucket (PDF, image, text, DOCX).
+1. A file lands in your S3 bucket.
 2. The **S3 inbound connector** triggers `document-pipeline`.
 3. **document-intake** (LLM) extracts text, metadata, entities, and a summary. Middleware rejects unsupported file types with `StopProcessing` before the LLM runs.
 4. **document-classifier** (LLM) classifies the document and decides where it should be routed.
@@ -22,11 +22,11 @@ connic init . --templates=s3-document-pipeline            # existing project
 | Feature | Where |
 |---------|-------|
 | **S3 inbound connector** | Triggers pipeline on file upload |
-| Sequential agent | `document-pipeline.yaml` |
+| Workflow agent | `document-pipeline.yaml` |
 | `StopProcessing` middleware | `middleware/document-intake.py` rejects unsupported file types |
 | Output schemas | `schemas/intake-result.json`, `schemas/classification-result.json` |
 | `retry_options` | Each intake model request gets up to 3 attempts on transient failures |
-| Multimodal input | Processes images, PDFs, and text files |
+| Multimodal input | Check [file support](https://connic.co/docs/v1/build/connic-models#file-input) for the model in `document-intake.yaml` |
 
 ## Testing
 
@@ -62,7 +62,7 @@ s3-document-pipeline/
   agents/
     document-intake.yaml       # Extracts content and entities from uploaded files
     document-classifier.yaml   # Classifies and routes documents
-    document-pipeline.yaml     # Sequential: intake then classify
+    document-pipeline.yaml     # Workflow for intake and classification
   middleware/
     document-intake.py         # File type validation with StopProcessing
   schemas/

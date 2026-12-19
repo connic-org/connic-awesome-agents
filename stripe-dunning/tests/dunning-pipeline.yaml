@@ -1,6 +1,6 @@
 version: "1.0"
 
-# End-to-end through the sequential pipeline: the analyzer decides the dunning
+# End-to-end through the workflow: the analyzer decides the dunning
 # action (payment tools mocked, trigger_agent runs for real), then the
 # recovery-composer writes the email. The final output is the recovery email.
 defaults:

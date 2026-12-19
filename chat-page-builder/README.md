@@ -78,7 +78,7 @@ Published pages are kept until you delete them on the app's Instances tab. To ex
 - **Look:** colors, font and chart defaults live in `apps/pages/src/lib/page.js`; the chat app uses the same tokens in `apps/chat/src/styles.css`. Keep one accent color.
 - **Design rules:** the "Design" section of `page-designer.yaml`. Rules there plus a good example page do more than a longer prompt.
 - **Data sources:** give chat-assistant the tools that reach your data (Python tools, MCP servers, Retrieval) and it passes the results on as `data` or stores them in `page_data`.
-- **Models:** chat-assistant needs speed, page-designer needs a model that writes good front-end code and reads screenshots.
+- **Models:** Favor speed for chat-assistant. For page-designer, choose a model that can write front-end code and [read screenshots](https://connic.co/docs/v1/build/connic-models#available-models).
 
 ## Testing
 

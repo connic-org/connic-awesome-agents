@@ -26,8 +26,9 @@ connic init . --templates=telegram-personal-assistant            # existing proj
 
 ## Multimodal Support
 
-The middleware preserves all media parts from incoming Telegram messages so the
-LLM receives the full multimodal content:
+The middleware keeps the attachments in incoming Telegram messages.
+Check the [connic model catalog](https://connic.co/docs/v1/build/connic-models#file-input)
+for supported file types.
 
 | Input Type | What the Agent Does |
 |------------|---------------------|
@@ -47,7 +48,7 @@ asks how it can help. When media includes a caption, it uses that as the questio
 | `db_insert` / `db_find` / `db_delete` (database) | `assistant_tools.py` - note CRUD in `notes` collection |
 | `retrieval_query` / `retrieval_store` | `assistant_tools.py` - personal Retrieval in `personal` namespace |
 | Middleware multimodal passthrough | `middleware/telegram-assistant.py` preserves all media parts for the LLM |
-| `context_compression` | Compacts stored session history so months-long chats never hit context limits |
+| `context_compression` | Compacts stored session history to help long chats fit within the model's [context limit](https://connic.co/docs/v1/build/connic-models#available-models) |
 
 ## Connector Setup
 

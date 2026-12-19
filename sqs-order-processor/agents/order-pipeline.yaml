@@ -1,9 +1,9 @@
 version: "1.0"
 
 name: order-pipeline
-type: sequential
+type: workflow
 description: "Validate order, then create fulfillment record"
 
-agents:
+steps:
   - order-validator
   - order-fulfiller

@@ -1,9 +1,9 @@
 version: "1.0"
 
 name: document-pipeline
-type: sequential
+type: workflow
 description: "Full document processing: intake from S3, then classify and route"
 
-agents:
+steps:
   - document-intake
   - document-classifier

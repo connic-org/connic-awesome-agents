@@ -24,7 +24,7 @@ connic init . --templates=email-helpdesk            # existing project
 |---------|-------|
 | **Email inbound connector** | Polls IMAP mailbox for new emails |
 | **Email outbound connector** | Sends replies via SMTP |
-| Sequential agent | `helpdesk-pipeline.yaml` |
+| Workflow agent | `helpdesk-pipeline.yaml` |
 | `StopProcessing` middleware | Filters auto-replies and spam headers |
 | Middleware context enrichment | Extracts `from_address`, `sender_name`, `original_subject` into context |
 | Retrieval (full CRUD) | `retrieval_query`, `retrieval_store`, `retrieval_delete` |
@@ -80,7 +80,7 @@ email-helpdesk/
   agents/
     email-classifier.yaml    # Intent, urgency, department classification
     email-responder.yaml     # RAG-powered reply drafting
-    helpdesk-pipeline.yaml   # Sequential: classify then respond
+    helpdesk-pipeline.yaml   # Workflow to classify and respond
   middleware/
     email-classifier.py      # Auto-reply/spam filter with StopProcessing
   schemas/

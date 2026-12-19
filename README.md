@@ -7,7 +7,7 @@ Production-ready agent templates for the [connic](https://connic.co) platform. E
 | Template | Use Case | Highlights |
 |----------|----------|------------|
 | [lead-enricher](./lead-enricher) | Automatic signup enrichment and ICP scoring | web_search, Retrieval, `db_upsert` |
-| [invoice](./invoice) | Invoice data extraction and validation | Sequential pipeline, tool agent, retry, middleware audit trail |
+| [invoice](./invoice) | Invoice data extraction and validation | Workflow, tool agent, retry, middleware audit trail |
 | [customer-support](./customer-support) | Ticket triage and RAG-powered response | WebSocket streaming, guardrails, A/B variant, StopProcessing spam filter |
 | [browser-automation-demo](./browser-automation-demo) | Browser automation demo that signs in and creates a connic project | Browser tools, three human inputs, sensitive password |
 | [voice-customer-support](./voice-customer-support) | Spoken customer support using connic retrieval and mock tickets | Native voice, customer knowledge, Python tools, incoming calls via connic connectors |
@@ -49,7 +49,7 @@ Each feature below is demonstrated in at least one template:
 | Type | Templates |
 |------|-----------|
 | LLM agent | All templates |
-| Sequential agent | invoice, customer-support, s3-document-pipeline, stripe-dunning, email-helpdesk, sqs-order-processor |
+| Workflow agent | invoice, customer-support, s3-document-pipeline, stripe-dunning, email-helpdesk, sqs-order-processor |
 | Tool agent | invoice, kafka-fraud-detector, postgres-change-notifier, sqs-order-processor |
 
 ### Platform Features
@@ -94,18 +94,14 @@ Each feature below is demonstrated in at least one template:
 
 ### Models
 
-Templates use a deliberate mix of providers and their latest models to show
-connic's model-agnostic runtime: `gemini/gemini-3.5-flash` for fast/cheap
-classification and validation, `openai/gpt-5.6-sol` for customer-facing drafting,
-and `anthropic/claude-opus-4-8` / `claude-sonnet-5` for deep reasoning.
-Every agent with a `fallback_model` pairs providers so a primary outage does
-not drop events: retrieval-copilot and kafka-fraud-detector fall back from
-Anthropic to `gemini/gemini-3.5-flash`, sqs-order-processor and stripe-dunning
-fall back to `anthropic/claude-sonnet-5` from a different primary provider.
+Before changing `model` in an agent's YAML file, check the
+[connic model catalog](https://connic.co/docs/v1/build/connic-models#available-models)
+for supported inputs, reasoning settings and prices.
 
-The voice-customer-support demo uses `gemini/gemini-3.8-live` with your own
-Gemini credentials. Voice currently requires a supported native realtime
-provider and does not support managed `connic/*` models or `fallback_model`.
+Templates with a `fallback_model` use your Gemini or Anthropic credentials
+for fallback requests. The voice-customer-support demo uses your Gemini
+credentials. See [voice models](https://connic.co/docs/v1/build/connic-models#voice-models)
+for other options.
 
 ### Not enabled by default
 

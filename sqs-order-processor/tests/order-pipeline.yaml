@@ -1,6 +1,6 @@
 version: "1.0"
 
-# End-to-end through the sequential pipeline: validator approves, then the
+# End-to-end through the workflow: validator approves, then the
 # order-fulfiller tool agent creates the fulfillment record. The validator's
 # tools are mocked (deterministic approval); create_fulfillment is pure and
 # runs for real, so the final output is the genuine fulfillment record.

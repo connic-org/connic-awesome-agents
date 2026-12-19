@@ -36,7 +36,7 @@ The assistant can explain documented account actions; it cannot inspect accounts
 | Context injection | The mock receipt includes the current `run_id` without asking the caller for it |
 | Conversation controls | Greeting, caller interruptions, turn detection, thinking sound, and idle timeout |
 | Incoming phone calls | connic connectors link calls to the deployed agent |
-| Runs and traces | Inspect speech transcripts and tool execution after a call; Gemini uses native transcription |
+| Runs and traces | Inspect speech transcripts and tool execution after a call |
 
 ## Knowledge base setup
 
@@ -76,7 +76,7 @@ Also try interrupting a spoken reply, declining ticket creation, correcting a mi
 
 - **Company and knowledge:** Update the prompt and greeting for your organization. Maintain its support documents through Retrieval uploads or synced sources. If you already use a different namespace, change the fixed `namespace="support"` in `search_knowledge_base` to match it. The caller cannot choose a namespace through the tool. See the [Retrieval tool reference](https://connic.co/docs/v1/build/tools/retrieval).
 - **Real tickets:** Replace `create_mock_ticket` with your helpdesk API integration and configure its credentials in the project. Preserve confirmation and handle retries before enabling real writes. Update the tool name, prompt, greeting, and demo disclaimers to describe its actual behavior.
-- **Model provider:** Change `model` to a supported native realtime model under `openai/`, `azure/`, `gemini/`, or `vertex_ai/` and configure matching credentials. Provider-specific voice names and model access vary. For OpenAI or Azure user transcripts, configure `voice_config.transcription_model`; see the [Voice reference](https://connic.co/docs/v1/build/voice). Managed `connic/*` models are not supported for voice.
+- **Model provider:** Choose a [voice model](https://connic.co/docs/v1/build/connic-models#voice-models) and set `model` to its ID. If you use your own provider account, configure its credentials. See [Voice configuration](https://connic.co/docs/v1/build/voice#voice-configuration) for `voice_config.transcription_model` and other call settings.
 - **Conversation:** Adjust `voice_config` for your greeting, voice, turn timing, interruptions, and idle timeout. Set `hang_up_allowed: false` if the agent should never end the conversation itself.
 
 After `connic init`, agent files live under `agents/voice-customer-support/` and tool files remain under `tools/`. Customer knowledge stays in the selected environment's Retrieval index.

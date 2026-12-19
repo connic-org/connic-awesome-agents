@@ -33,7 +33,7 @@ connic init . --templates=kafka-fraud-detector            # existing project
 | Tool hooks | `hooks/fraud-scorer.py` guards `admin_override`, normalises transaction ids |
 | Output schema | `schemas/fraud-assessment.json` |
 | Middleware context enrichment | Sets `is_admin` and `customer_id` in context |
-| `fallback_model` | `connic/gpt-5.6-terra` model with a Gemini BYOK fallback model (`gemini/gemini-3.5-flash`) so a provider-path outage does not drop transaction scoring |
+| `fallback_model` | `fraud-scorer` uses your Gemini credentials for [fallback requests](https://connic.co/docs/v1/build/connic-models#fallbacks-and-retries) |
 | `reasoning_effort` | `high` for the risk breakdown, overriding the project-default `low` |
 
 ## Testing

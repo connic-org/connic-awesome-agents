@@ -1,9 +1,9 @@
 version: "1.0"
 
 name: dunning-pipeline
-type: sequential
+type: workflow
 description: "Analyze payment failure, then compose recovery communication"
 
-agents:
+steps:
   - payment-analyzer
   - recovery-composer

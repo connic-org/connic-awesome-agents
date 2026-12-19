@@ -1,9 +1,9 @@
 version: "1.0"
 
 name: helpdesk-pipeline
-type: sequential
+type: workflow
 description: "Classify incoming email, then draft and send a reply"
 
-agents:
+steps:
   - email-classifier
   - email-responder

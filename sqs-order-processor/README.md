@@ -24,14 +24,14 @@ connic init . --templates=sqs-order-processor            # existing project
 |---------|-------|
 | **SQS inbound connector** | Consumes orders from an SQS queue |
 | **SQS outbound connector** | Publishes validation results and fulfillment records |
-| Sequential agent | `order-pipeline.yaml` |
+| Workflow agent | `order-pipeline.yaml` |
 | Concurrency control | `concurrency.key: "customer_id"` ensures one order per customer at a time |
 | `timeout: 30` | Strict timeout for order processing latency |
 | Tool agent | `order-fulfiller.yaml` for deterministic fulfillment creation |
 | `StopProcessing` middleware | Rejects malformed orders before LLM |
 | Output schema | `schemas/order-validation.json` |
 | Custom tools | Total calculation, inventory check, fulfillment creation |
-| `fallback_model` | `order-validator` uses `connic/gpt-5.6-luna` with an Anthropic BYOK fallback model (`anthropic/claude-sonnet-5`) so queued orders keep processing during a provider-path outage |
+| `fallback_model` | `order-validator` uses your Anthropic credentials for [fallback requests](https://connic.co/docs/v1/build/connic-models#fallbacks-and-retries) |
 
 ## Connector Setup
 
@@ -97,7 +97,7 @@ sqs-order-processor/
   agents/
     order-validator.yaml     # LLM validation with business rules and fraud detection
     order-fulfiller.yaml     # Tool agent for fulfillment creation
-    order-pipeline.yaml      # Sequential: validate then fulfill
+    order-pipeline.yaml      # Workflow to validate and fulfill orders
   tools/
     order_tools.py           # Total calculation, inventory check, fulfillment
   middleware/

@@ -1,6 +1,6 @@
 # Invoice Processor
 
-Extract structured data from invoices and validate totals automatically. A sequential pipeline pairs an LLM extractor with a deterministic validator for reliable, auditable results.
+Extract structured data from invoices and validate totals automatically. The workflow sends the fields extracted by an LLM agent to a tool agent that checks the arithmetic.
 
 ```bash
 pip install connic-composer-sdk
@@ -14,13 +14,13 @@ connic init . --templates=invoice            # existing project
 
 1. **invoice-extractor** (LLM) reads the raw invoice text, extracts every field, and uses calculator tools to cross-check the math independently.
 2. **invoice-validator** (Tool agent) runs a second, purely deterministic validation pass on the extracted numbers with zero token cost.
-3. **invoice-pipeline** (Sequential) chains both agents so every invoice goes through extraction then validation.
+3. **invoice-pipeline** (workflow) passes the extracted invoice to the validator.
 
 ## connic Features Used
 
 | Feature | Where |
 |---------|-------|
-| Sequential agent | `invoice-pipeline.yaml` |
+| Workflow agent | `invoice-pipeline.yaml` |
 | LLM agent with tools | `invoice-extractor.yaml` |
 | Tool agent (no LLM) | `invoice-validator.yaml` |
 | Output schema | `schemas/invoice.json` |
@@ -58,7 +58,7 @@ invoice/
   agents/
     invoice-extractor.yaml    # LLM extraction with calculator tools
     invoice-validator.yaml    # Deterministic math validation
-    invoice-pipeline.yaml     # Sequential: extract then validate
+    invoice-pipeline.yaml     # Workflow to extract and validate
   tools/
     invoice_tools.py          # add, multiply, calculate_tax, validate_totals
   middleware/

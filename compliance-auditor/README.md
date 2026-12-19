@@ -27,7 +27,7 @@ connic init . --templates=compliance-auditor            # existing project
 | Managed semantic retrieval | Retrieves internal compliance policies semantically |
 | `retrieval_list_namespaces` | `list_policy_areas` discovers which policy areas exist before retrieval |
 | Database | Stores and queries audit history via `db_find` / `db_insert` |
-| `reasoning_effort: high` | Deep analysis with transparent reasoning chain |
+| `reasoning_effort` | See the [reasoning settings](https://connic.co/docs/v1/build/connic-models#available-models) for the model in `compliance-scanner.yaml` |
 | `discoverable_tools` | Scanner loads audit-history, risk-scoring, and finding-format tools (and the MCP server) on demand |
 | Output schema | `schemas/audit-report.json` |
 | `timeout: 120` | Extended timeout for thorough multi-source research |

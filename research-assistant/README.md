@@ -26,7 +26,7 @@ connic init . --templates=research-assistant            # existing project
 | `trigger_agent` orchestration | `research-orchestrator.yaml` dispatches to specialists |
 | `web_search` tool | `web-researcher.yaml` for internet research |
 | Managed semantic retrieval | `knowledge-analyst.yaml` for internal data |
-| `reasoning_effort: high` | Orchestrator uses extended reasoning for synthesis |
+| `reasoning_effort` | See the [reasoning settings](https://connic.co/docs/v1/build/connic-models#available-models) for the model in `research-orchestrator.yaml` |
 | `discoverable_tools` | Orchestrator's `research_tools` are progressively discovered |
 | `max_iterations: 50` | Allows many tool calls for thorough research |
 | `timeout: 170` | Extended timeout for multi-agent coordination |

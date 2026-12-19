@@ -1,9 +1,9 @@
 version: "1.0"
 
 name: support-pipeline
-type: sequential
+type: workflow
 description: "Full support flow: triage the ticket, then draft a response"
 
-agents:
+steps:
   - support-triager
   - support-responder
