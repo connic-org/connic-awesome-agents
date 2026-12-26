@@ -52,28 +52,22 @@ def check_inventory(
         Dict with all_available flag and per-item availability
     """
     availability = []
-    all_available = True
 
     for item in items:
         sku = item.get("sku", "unknown")
         quantity = item.get("quantity", 1)
-        available = True
         # Deterministic per-SKU stock (crc32, not hash() which varies per process).
         stock = 50 + zlib.crc32(sku.encode()) % 200
-
-        if stock < quantity:
-            available = False
-            all_available = False
 
         availability.append({
             "sku": sku,
             "requested": quantity,
             "in_stock": stock,
-            "available": available,
+            "available": not stock < quantity,
         })
 
     return {
-        "all_available": all_available,
+        "all_available": all(item["available"] for item in availability),
         "items": availability,
     }
 

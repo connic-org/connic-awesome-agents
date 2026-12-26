@@ -6,8 +6,6 @@ than constructing filter dicts or managing collection names and namespaces.
 
 from connic.tools import db_upsert, db_find, retrieval_query
 
-LeadStatus = str  # "qualified" | "nurture" | "low"
-
 
 async def save_lead(
     email: str,
@@ -36,9 +34,7 @@ async def save_lead(
         "upserted_id". Keyed by email, so re-enriching the same signup updates
         the existing lead instead of creating a duplicate.
     """
-    status: LeadStatus = (
-        "qualified" if score >= 70 else "nurture" if score >= 40 else "low"
-    )
+    status = "qualified" if score >= 70 else "nurture" if score >= 40 else "low"
     return await db_upsert(
         "leads",
         filter={"email": email},

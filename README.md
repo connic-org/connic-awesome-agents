@@ -49,7 +49,7 @@ Each feature below is demonstrated in at least one template:
 | Type | Templates |
 |------|-----------|
 | LLM agent | All templates |
-| Workflow agent | invoice, customer-support, s3-document-pipeline, stripe-dunning, email-helpdesk, sqs-order-processor |
+| Workflow agent | invoice, customer-support, s3-document-pipeline, email-helpdesk, sqs-order-processor |
 | Tool agent | invoice, kafka-fraud-detector, postgres-change-notifier, sqs-order-processor |
 
 ### Platform Features

@@ -53,11 +53,11 @@ async def before(content: dict[str, Any], context: dict[str, Any]) -> dict[str, 
 
     for pattern in AUTO_REPLY_PATTERNS:
         if re.search(pattern, check_text):
-            raise StopProcessing("Auto-reply detected. No response needed.")
+            raise StopProcessing("Auto-reply detected. No response needed.", publish_outbound=False)
 
     from_addr = (email_data or {}).get("from_address", "").lower()
     if "mailer-daemon" in from_addr or "noreply" in from_addr:
-        raise StopProcessing("System email detected. No response needed.")
+        raise StopProcessing("System email detected. No response needed.", publish_outbound=False)
 
     return content
 

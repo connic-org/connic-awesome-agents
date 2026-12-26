@@ -39,6 +39,8 @@ const IDEAS = [
 
 const STEPS = {
   trigger_agent: "Designing the page",
+  app_list_instances: "Finding your pages",
+  app_list_revisions: "Reading page history",
   db_find: "Reading your data",
   db_count: "Reading your data",
   db_insert: "Saving your data",
@@ -90,20 +92,19 @@ function scrollToEnd() {
 
 // Pages
 
-function trackPage(url, title) {
+function trackPage(url, title, version) {
   const instance = url.match(PAGE_LINK)[1];
   let page = state.pages.find((item) => item.instance === instance);
   if (!page) {
-    page = { instance, url, title, version: 1 };
+    page = { instance, url, title, version };
     state.pages.push(page);
-  } else if (page.url !== url) {
-    // Each publish returns a fresh link, so a new link means a new version.
-    Object.assign(page, { url, title: title || page.title, version: page.version + 1 });
+  } else {
+    Object.assign(page, { url, title, version });
   }
   return page;
 }
 
-function openPage(instance) {
+function openPage(instance, refresh = false) {
   const page = state.pages.find((item) => item.instance === instance);
   if (!page) return;
   const reload = state.open !== instance || el.frame.dataset.url !== page.url;
@@ -111,14 +112,15 @@ function openPage(instance) {
   save();
   el.panel.hidden = false;
   el.pageTitle.textContent = page.title;
-  el.pageVersion.textContent = `Version ${page.version}`;
+  el.pageVersion.hidden = !page.version;
+  el.pageVersion.textContent = page.version ? `Version ${page.version}` : "";
   el.openTab.href = page.url;
   el.pages.replaceChildren(
     ...state.pages.map((item) => new Option(item.title, item.instance, false, item.instance === instance)),
   );
   el.switcher.hidden = state.pages.length < 2;
   el.pageTitle.hidden = state.pages.length >= 2;
-  if (reload) loadFrame(page.url);
+  if (reload || refresh) loadFrame(page.url);
   for (const card of document.querySelectorAll(".page-card")) {
     card.setAttribute("aria-current", String(card.dataset.instance === instance));
   }
@@ -145,7 +147,7 @@ function pageCard(page) {
   card.setAttribute("aria-current", String(state.open === page.instance));
   card.innerHTML = `<span class="tile">${PAGE_ICON}</span><span class="text"><span class="title"></span><span class="meta"></span></span>`;
   card.querySelector(".title").textContent = page.title;
-  card.querySelector(".meta").textContent = `Version ${page.version} · Open`;
+  card.querySelector(".meta").textContent = page.version ? `Version ${page.version} · Open` : "Open";
   card.addEventListener("click", () => openPage(page.instance));
   return card;
 }
@@ -169,7 +171,8 @@ function renderMarkdown(target, text, { final }) {
       continue;
     }
     const label = link.textContent.trim();
-    const page = trackPage(link.href, label && label !== link.href ? label : "Page");
+    const version = /^v([1-9]\d*)$/.exec(link.title);
+    const page = trackPage(link.href, label && label !== link.href ? label : "Page", version?.[1]);
     const card = pageCard(page);
     // A link alone in its paragraph becomes the card; a link inside a sentence keeps its text.
     const parent = link.parentElement;
@@ -250,7 +253,7 @@ function finishReply(text, error) {
   }
   const opened = renderMarkdown(reply.item, text, { final: true });
   remember("assistant", text);
-  if (opened.length) openPage(opened.at(-1).instance);
+  if (opened.length) openPage(opened.at(-1).instance, true);
   scrollToEnd();
 }
 
@@ -329,7 +332,7 @@ function send(text) {
   socket.send(JSON.stringify({
     type: "message",
     id: crypto.randomUUID(),
-    payload: { message: text, conversation_id: conversationId() },
+    payload: { message: text, conversation_id: conversationId(), selected_instance: state.open },
   }));
 }
 

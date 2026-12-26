@@ -14,16 +14,14 @@ connic init . --templates=stripe-dunning            # existing project
 
 1. Stripe sends a webhook event (payment failed, subscription updated/deleted).
 2. Middleware filters irrelevant events with `StopProcessing` and extracts customer metadata into context.
-3. **payment-analyzer** (LLM) looks up customer payment history from the database, decides the dunning stage, records the event, and optionally triggers the recovery-composer.
+3. **payment-analyzer** (LLM) looks up customer payment history from the database, decides the dunning stage, records the event, and triggers the recovery-composer when the customer should get an email.
 4. **recovery-composer** (LLM) writes a personalized recovery email matching the dunning stage tone, outputting structured JSON (`to`, `subject`, `body`) for the Email outbound connector.
-5. **dunning-pipeline** (workflow) passes the analysis to the agent that writes the email.
 
 ## connic Features Used
 
 | Feature | Where |
 |---------|-------|
 | **Stripe inbound connector** | Receives Stripe webhook events |
-| Workflow agent | `dunning-pipeline.yaml` |
 | `trigger_agent` | `payment-analyzer.yaml` dynamically triggers `recovery-composer` |
 | Database | Stores and queries customer payment history via `db_find` / `db_insert` |
 | `StopProcessing` middleware | Filters irrelevant Stripe events |
@@ -34,7 +32,7 @@ connic init . --templates=stripe-dunning            # existing project
 
 ## Testing
 
-Run `connic test` from the project root. The suite (`tests/`) covers `payment-analyzer` (including the middleware filtering irrelevant events) and the full `dunning-pipeline` end-to-end. The custom payment tools are mocked via `tests/mocks/payment_mocks.py`; `trigger_agent` runs for real so the recovery-composer is exercised.
+Run `connic test` from the project root. The suite (`tests/`) covers `payment-analyzer`, including the middleware filtering irrelevant events. The custom payment tools are mocked via `tests/mocks/payment_mocks.py`; `trigger_agent` runs for real so the recovery-composer is exercised.
 
 ## Connector Setup
 
@@ -46,12 +44,12 @@ Run `connic test` from the project root. The suite (`tests/`) covers `payment-an
 4. Select the events you want to receive: `invoice.payment_failed`, `customer.subscription.updated`, `customer.subscription.deleted`.
 5. After creating the endpoint in Stripe, copy the **Signing Secret** (starts with `whsec_`).
 6. Back in the connic dashboard, edit the Stripe connector settings and paste the signing secret, then save.
-7. Link the connector to `payment-analyzer` or `dunning-pipeline`.
+7. Link the connector to `payment-analyzer`.
 
 | Setting | Value |
 |---------|-------|
 | Webhook signing secret | `whsec_...` (from Stripe, see steps above) |
-| Linked agent | `payment-analyzer` or `dunning-pipeline` |
+| Linked agent | `payment-analyzer` |
 
 ### Email outbound
 
@@ -95,7 +93,6 @@ stripe-dunning/
   agents/
     payment-analyzer.yaml    # Analyzes Stripe events, decides dunning action
     recovery-composer.yaml   # Writes personalized recovery emails
-    dunning-pipeline.yaml    # Workflow to analyze and compose
   tools/
     payment_tools.py         # Retry delay calculation, amount formatting
   middleware/

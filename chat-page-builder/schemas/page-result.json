@@ -4,40 +4,36 @@
   "description": "Where the published page lives, for chat-assistant to link and to change later",
   "properties": {
     "title": {
-      "type": "string",
-      "maxLength": 60,
+      "type": ["string", "null"],
+      "maxLength": 40,
       "description": "The page title as the chat shows it, at most 40 characters"
     },
     "url": {
-      "type": "string",
-      "description": "url from the last app_publish"
+      "type": ["string", "null"],
+      "description": "Live URL from app_publish or app_restore, null on failure"
     },
     "embed_url": {
       "type": ["string", "null"],
-      "description": "embed_url from the last app_publish; null when it returned none"
+      "description": "Embed link from the result, null when unavailable"
     },
     "instance": {
-      "type": "string",
-      "description": "Instance ID from app_publish, needed to change the page later"
-    },
-    "folder": {
-      "type": "string",
-      "description": "Files folder that holds the page's source"
+      "type": ["string", "null"],
+      "description": "Instance ID of the published page"
     },
     "version": {
-      "type": "integer",
+      "type": ["integer", "null"],
       "minimum": 1,
-      "description": "version from the last app_publish"
+      "description": "Version from the last app_publish or app_restore"
     },
     "checked": {
       "type": "boolean",
-      "description": "True when you looked at a screenshot of the published page"
+      "description": "True when you reviewed a screenshot of the private draft or the published page"
     },
     "notes": {
       "type": "string",
       "description": "What the person should know, such as sample data; empty when there is nothing"
     }
   },
-  "required": ["title", "url", "embed_url", "instance", "folder", "version", "checked", "notes"],
+  "required": ["title", "url", "embed_url", "instance", "version", "checked", "notes"],
   "additionalProperties": false
 }
