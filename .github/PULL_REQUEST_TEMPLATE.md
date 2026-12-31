@@ -11,7 +11,7 @@
 - [ ] Schemas include descriptions and `required` fields
 - [ ] Ran `connic lint` in the template folder (no errors)
 - [ ] Tested with `connic test` if possible
-- [ ] Updated main README.md feature coverage matrix if new features are showcased
+- [ ] Added a link and a one-line description under the relevant group in the main README’s “Choose a project” section
 
 ### Description
 

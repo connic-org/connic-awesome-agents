@@ -32,7 +32,7 @@ Templates in this repo should be genuinely useful, not just minimal examples:
 
 ## Feature Showcase
 
-Each template should demonstrate at least 3-4 connic platform features. Check the feature coverage matrix in the main README.md and try to fill gaps. Available features to showcase:
+Each template should demonstrate at least 3-4 connic platform features. Check the [existing projects](./README.md#choose-a-project) and their feature tables for gaps. Available features to showcase:
 
 - Agent types: LLM, workflow, tool
 - Connectors: HTTP, Cron, Kafka, WebSocket, MCP, SQS, S3, PostgreSQL, Email, Stripe

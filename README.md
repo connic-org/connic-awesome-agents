@@ -1,145 +1,77 @@
-# connic awesome agents
+<p align="center">
+  <img src="./.github/readme-header.svg" alt="connic agent templates" width="385">
+</p>
 
-Production-ready agent templates for the [connic](https://connic.co) platform. Each template is a complete project showcasing a real-world use case and the connic features it needs.
+<p align="center">
+  Explore agent projects you can adapt for connic.<br>
+  Each template includes the source code and setup instructions.
+</p>
 
-## Templates
+<p align="center">
+  <a href="https://connic.co/marketplace/agent-templates">Marketplace</a> ·
+  <a href="https://github.com/connic-org/connic-skill">Agent setup</a> ·
+  <a href="https://github.com/connic-org/connic-composer-sdk">composer SDK</a>
+</p>
 
-| Template | Use Case | Highlights |
-|----------|----------|------------|
-| [lead-enricher](./lead-enricher) | Automatic signup enrichment and ICP scoring | web_search, Retrieval, `db_upsert` |
-| [invoice](./invoice) | Invoice data extraction and validation | Workflow, tool agent, retry, middleware audit trail |
-| [customer-support](./customer-support) | Ticket triage and RAG-powered response | WebSocket streaming, guardrails, A/B variant, StopProcessing spam filter |
-| [browser-automation-demo](./browser-automation-demo) | Browser automation demo that signs in and creates a connic project | Browser tools, three human inputs, sensitive password |
-| [voice-customer-support](./voice-customer-support) | Spoken customer support using connic retrieval and mock tickets | Native voice, customer knowledge, Python tools, incoming calls via connic connectors |
-| [s3-document-pipeline](./s3-document-pipeline) | Automated document processing from S3 | S3 trigger, multimodal input, file type validation |
-| [stripe-dunning](./stripe-dunning) | Payment recovery for failed subscriptions | Stripe webhooks, trigger_agent, Retrieval history |
-| [kafka-fraud-detector](./kafka-fraud-detector) | Real-time transaction fraud scoring | Kafka streams, conditional tools, tool hooks, concurrency control |
-| [compliance-auditor](./compliance-auditor) | Scheduled compliance auditing | Cron trigger, web_search, MCP, discoverable tools, reasoning |
-| [postgres-change-notifier](./postgres-change-notifier) | Database change monitoring and alerting | PostgreSQL LISTEN/NOTIFY, trigger_agent, audit trail |
-| [email-helpdesk](./email-helpdesk) | End-to-end email support automation | Email IMAP/SMTP, guardrails, StopProcessing, full Retrieval CRUD |
-| [research-assistant](./research-assistant) | Multi-agent research orchestration | trigger_agent, web_search, discoverable tools, parallel dispatch |
-| [sqs-order-processor](./sqs-order-processor) | Order validation and fulfillment | SQS queues, concurrency keys, tool agent, timeout |
-| [telegram-personal-assistant](./telegram-personal-assistant) | Persistent Telegram chatbot with memory | Telegram, persistent sessions, web_search, database, Retrieval |
-| [retrieval-copilot](./retrieval-copilot) | Long-running internal docs copilot | WebSocket sessions, context compression, fallback model, reasoning budget, data_exfiltration guardrail |
-| [chat-page-builder](./chat-page-builder) | Chat agent that builds dashboards and tools next to the conversation | Apps, app instances and embed links, trigger_agent, app_preview self-check |
+## Choose a project
 
-## Feature Coverage
+Open a folder to see the code and setup instructions. If you’re new to connic, start with the invoice processor. You can check its configuration without a connic account.
 
-Each feature below is demonstrated in at least one template:
+<details open>
+<summary><strong>Orders and payments</strong></summary>
 
-### Connectors
+- [Invoice processor](./invoice/) extracts amounts and checks the math in code.
+- [Stripe payment recovery](./stripe-dunning/) drafts a reminder after a failed payment. Replace the payment link before sending.
+- [SQS order processor](./sqs-order-processor/) verifies order totals and uses simulated stock levels.
+- [Kafka fraud detector](./kafka-fraud-detector/) scores transactions and routes alerts. Your payment system handles any block.
 
-| Connector | Template |
-|-----------|----------|
-| HTTP Webhook | lead-enricher, customer-support, invoice |
-| Cron | compliance-auditor |
-| Kafka (in + out) | kafka-fraud-detector |
-| WebSocket | customer-support, retrieval-copilot, chat-page-builder |
-| MCP Server | compliance-auditor |
-| AWS SQS (in + out) | sqs-order-processor |
-| AWS S3 | s3-document-pipeline |
-| PostgreSQL | postgres-change-notifier |
-| Email (IMAP + SMTP) | email-helpdesk |
-| Stripe | stripe-dunning |
-| Telegram (in + out) | telegram-personal-assistant |
-| Voice connectors (inbound) | voice-customer-support |
+</details>
 
-### Agent Types
+<details>
+<summary><strong>Customer support and messaging</strong></summary>
 
-| Type | Templates |
-|------|-----------|
-| LLM agent | All templates |
-| Workflow agent | invoice, customer-support, s3-document-pipeline, email-helpdesk, sqs-order-processor |
-| Tool agent | invoice, kafka-fraud-detector, postgres-change-notifier, sqs-order-processor |
+- [Ticket triage](./customer-support/) classifies requests and drafts answers from your knowledge base.
+- [Email helpdesk](./email-helpdesk/) filters incoming mail and can send replies through a connected mailbox.
+- [Voice support demo](./voice-customer-support/) answers callers and simulates ticket creation.
+- [Telegram assistant](./telegram-personal-assistant/) remembers conversations and saves notes.
 
-### Platform Features
+</details>
 
-| Feature | Template |
-|---------|----------|
-| `trigger_agent` (agent-to-agent) | stripe-dunning, postgres-change-notifier, research-assistant, kafka-fraud-detector, chat-page-builder |
-| `retrieval_query` / `retrieval_store` | lead-enricher, customer-support, kafka-fraud-detector, compliance-auditor, research-assistant, telegram-personal-assistant, retrieval-copilot |
-| `retrieval_query` (read-only knowledge access) | voice-customer-support |
-| `retrieval_delete` | email-helpdesk |
-| `retrieval_list_namespaces` | compliance-auditor, retrieval-copilot |
-| `db_find` / `db_upsert` (database) | lead-enricher, stripe-dunning, postgres-change-notifier, compliance-auditor, telegram-personal-assistant, retrieval-copilot, chat-page-builder |
-| `web_search` | lead-enricher, compliance-auditor, research-assistant, telegram-personal-assistant |
-| Browser tools | browser-automation-demo |
-| Apps (hosted frontends, `apps_only` connectors) | chat-page-builder |
-| App instances (`app_publish`, `app_preview`, embed links) | chat-page-builder |
-| Files (`file_read`, `file_write`, `file_list`) | chat-page-builder |
-| Human input (`approval.inputs`) | browser-automation-demo |
-| Output schemas | All templates except the conversational agents (telegram-personal-assistant, retrieval-copilot, voice-customer-support), lead-enricher, and browser-automation-demo |
-| Conditional tools | kafka-fraud-detector |
-| Concurrency control (key + on_conflict) | kafka-fraud-detector, sqs-order-processor, chat-page-builder |
-| `StopProcessing` middleware | customer-support, s3-document-pipeline, stripe-dunning, email-helpdesk, sqs-order-processor, retrieval-copilot, chat-page-builder |
-| Tool hooks (`before` / `after`) | kafka-fraud-detector |
-| Guardrails (input / output) | customer-support, email-helpdesk, retrieval-copilot |
-| `data_exfiltration` guardrail | email-helpdesk, retrieval-copilot |
-| `run_after_on_block` | retrieval-copilot |
-| Discoverable tools | compliance-auditor, research-assistant |
-| A/B testing variant | customer-support |
-| Agent tests (`connic test`) | Text-agent templates except browser-automation-demo and chat-page-builder |
-| `_defaults.yaml` (cascading config) | Text-agent templates except browser-automation-demo and chat-page-builder |
-| Persistent sessions | telegram-personal-assistant, retrieval-copilot, chat-page-builder |
-| `context_compression` (incl. `session_history` compaction) | telegram-personal-assistant, retrieval-copilot, chat-page-builder |
-| Middleware context injection | customer-support, stripe-dunning, kafka-fraud-detector, email-helpdesk, sqs-order-processor, telegram-personal-assistant, retrieval-copilot, chat-page-builder |
-| Context in tools | customer-support, kafka-fraud-detector, retrieval-copilot, voice-customer-support |
-| Native voice (`voice_config`) | voice-customer-support |
-| MCP server integration | compliance-auditor |
-| `max_iterations` | lead-enricher, customer-support, research-assistant |
-| `reasoning_effort` | compliance-auditor, research-assistant, kafka-fraud-detector, retrieval-copilot, chat-page-builder, _defaults |
-| `fallback_model` | kafka-fraud-detector, sqs-order-processor, stripe-dunning, retrieval-copilot |
-| `retry_options` | invoice, s3-document-pipeline |
-| `timeout` | lead-enricher, invoice, compliance-auditor, research-assistant, sqs-order-processor |
+<details>
+<summary><strong>Research and knowledge</strong></summary>
 
-### Models
+- [Lead enricher](./lead-enricher/) researches new signups and scores each company against your criteria.
+- [Research assistant](./research-assistant/) combines web and internal research in one report.
+- [Retrieval copilot](./retrieval-copilot/) answers questions from internal documents and flags gaps in the documentation.
+- [Compliance auditor](./compliance-auditor/) checks for regulatory changes on a schedule and compares them with internal policies.
 
-Before changing `model` in an agent's YAML file, check the
-[connic model catalog](https://connic.co/docs/v1/build/connic-models#available-models)
-for supported inputs, reasoning settings and prices.
+</details>
 
-Templates with a `fallback_model` use your Gemini or Anthropic credentials
-for fallback requests. The voice-customer-support demo uses your Gemini
-credentials. See [voice models](https://connic.co/docs/v1/build/connic-models#voice-models)
-for other options.
+<details>
+<summary><strong>Files, apps and automation</strong></summary>
 
-### Not enabled by default
+- [S3 document processing](./s3-document-pipeline/) extracts and classifies new uploads.
+- [PostgreSQL change notifier](./postgres-change-notifier/) prepares alerts for important database changes.
+- [Chat page builder](./chat-page-builder/) builds and revises dashboards beside a conversation.
+- [Browser automation demo](./browser-automation-demo/) signs in and creates a real connic project.
 
-Two features are documented in the relevant template READMEs as ready-to-enable
-blocks rather than active config, because both are incompatible with the
-non-interactive deploy-gate test suite: **human-in-the-loop approvals**
-(pauses a run for a human decision — see [sqs-order-processor](./sqs-order-processor))
-and **API spec tools** (`api:` operations need an uploaded OpenAPI spec — see
-[stripe-dunning](./stripe-dunning)).
+</details>
 
-## Quick Start
+## Use a template
+
+For a guided setup, open the [invoice listing](https://connic.co/marketplace/agent-templates/invoice) and copy its instructions into your [connected coding agent](https://github.com/connic-org/connic-skill).
+
+To copy the code locally, use Python 3.11 or later. Replace `invoice` with the folder name of your chosen template.
 
 ```bash
 pip install connic-composer-sdk
-
-connic init my-project --templates=invoice,customer-support
-
-cd my-project
-connic lint     # Validate locally
-connic dev      # Iterate with hot-reload
-connic test     # Run the test suites in tests/
-connic deploy   # Deploy to production (deploy gate runs tests first)
+connic init my-agents --templates=invoice
+cd my-agents
+connic lint
 ```
 
-## Testing
+Check the template’s model and connector requirements before you run it. Use a test account for any service the agent can write to. Tests and live runs can incur charges.
 
-Text-agent templates ship a `tests/` suite. `connic test` runs each case against a
-throwaway deployment and exits non-zero on failure, and the deploy gate runs the
-same suite before every release. External tools (Stripe, SQS, S3, email, Kafka,
-Postgres) are stubbed with `tests/mocks/` so cases are deterministic and free of
-side effects — see [the testing docs](https://connic.co/docs/v1/test).
+---
 
-## Deploy
-
-1. **Git integration**: Push to GitHub/GitLab, connect in the [connic dashboard](https://connic.co)
-2. **CLI deploy**: `connic login && connic deploy`
-3. **Iterate first**: `connic dev` creates an ephemeral environment with hot-reload
-
-## Contributing
-
-See [CONTRIBUTING.md](CONTRIBUTING.md) for how to add new templates or improve existing ones.
+[Testing](https://connic.co/docs/v1/test) · [Deployment](https://connic.co/docs/v1/platform/deployment) · [Contribute a template](./CONTRIBUTING.md)
